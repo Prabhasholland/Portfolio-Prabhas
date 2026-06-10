@@ -1,0 +1,211 @@
+/* Neobrutalist Premium Stylesheet - Prabhas Banavath Portfolio */
+
+/* Core Variables & Tokens */
+:root {
+  --color-primary: #2b4bf2;   /* Royal Blue */
+  --color-accent: #ff5500;    /* Neon Orange/Red */
+  --color-success: #0cae67;   /* Vibrant Mint */
+  --color-info: #0ea5e9;      /* Sky Blue */
+  --border-width: 3px;
+  --shadow-color: rgba(0,0,0,1);
+}
+
+/* Global Adjustments */
+html {
+  scrollbar-gutter: stable;
+}
+
+body {
+  background-color: #f5f4f0;
+  background-image:
+    /* Premium subtle corner glows matching the site's accent colors */
+    radial-gradient(circle at 10% 15%, rgba(43, 75, 242, 0.04) 0%, transparent 40%),
+    radial-gradient(circle at 90% 85%, rgba(255, 85, 0, 0.04) 0%, transparent 40%),
+    /* Major drafting grid lines */
+    linear-gradient(rgba(0, 0, 0, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 0, 0, 0.04) 1px, transparent 1px),
+    /* Minor grid lines */
+    linear-gradient(rgba(0, 0, 0, 0.015) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 0, 0, 0.015) 1px, transparent 1px);
+  background-size:
+    100% 100%,
+    100% 100%,
+    100px 100px,
+    100px 100px,
+    20px 20px,
+    20px 20px;
+  background-attachment: fixed;
+}
+
+/* Custom Neobrutalist Scrollbar */
+::-webkit-scrollbar {
+  width: 12px;
+}
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+  border-left: var(--border-width) solid #000000;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-primary);
+  border: 2px solid #000000;
+  border-radius: 0px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-accent);
+}
+
+/* Header & Navigation Utilities */
+nav {
+  user-select: none;
+}
+
+.nav-link {
+  transition: all 0.2s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+.nav-link:hover {
+  box-shadow: inset 0 -4px 0 0 #000000;
+}
+
+/* Social Buttons sketch style */
+.social-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  background-color: #ffffff;
+  border: var(--border-width) solid currentColor;
+  border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px;
+  transition: all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.social-btn:hover {
+  transform: translateY(-3px) scale(1.05) rotate(2deg);
+  background-color: #ffffff !important;
+}
+
+.social-btn:active {
+  transform: translateY(0px) scale(0.95);
+}
+
+/* Inputs & Forms */
+.input-field {
+  width: 100%;
+  padding: 1rem;
+  border: var(--border-width) solid #000000;
+  background-color: #f8fafc;
+  font-weight: 700;
+  color: #000000;
+  border-radius: 0px;
+  outline: none;
+  transition: all 0.2s ease;
+  box-shadow: 3px 3px 0px 0px rgba(0,0,0,1);
+}
+
+.input-field:focus {
+  background-color: #ffffff;
+  box-shadow: 5px 5px 0px 0px var(--color-primary);
+  transform: translate(-2px, -2px);
+}
+
+/* Tech Badges styling */
+.tech-tag {
+  display: inline-block;
+  padding: 0.25rem 0.75rem;
+  font-size: 0.75rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  border: 2px solid #000000;
+  box-shadow: 2px 2px 0px 0px rgba(0,0,0,1);
+  transform: rotate(-0.5deg);
+  user-select: none;
+}
+
+/* Technology Marquee Ticker Animation */
+.animate-marquee {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: space-around;
+  animation: marquee 25s linear infinite;
+  min-width: 100%;
+}
+
+@keyframes marquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+/* Hover behaviors for marquee suspension */
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Card dynamic interactive offsets */
+.project-card {
+  transition: all 0.3s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+.project-card:hover {
+  transform: translate(-4px, -4px);
+  box-shadow: 10px 10px 0px 0px rgba(0,0,0,1);
+}
+
+/* Custom Mobile Menu slide in animation */
+#mobile-menu {
+  transition: transform 0.3s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+/* Active Section indicator logic */
+.active-nav-link {
+  background-color: #000000 !important;
+  color: #ffffff !important;
+}
+
+/* Neobrutalist buttons hover effects */
+button:active, a:active {
+  transform: scale(0.98);
+}
+
+/* Premium Animations System */
+
+/* Polaroid bobbing float animation */
+@keyframes float-polaroid {
+  0%, 100% {
+    transform: translateY(0) rotate(-3deg);
+  }
+  50% {
+    transform: translateY(-8px) rotate(-1.5deg);
+  }
+}
+
+.animate-float-polaroid {
+  animation: float-polaroid 6s ease-in-out infinite;
+}
+
+/* Scroll-Reveal transition initial states */
+.reveal-item {
+  opacity: 0;
+  transform: translateY(35px) scale(0.98);
+  transition: opacity 0.7s cubic-bezier(0.175, 0.885, 0.32, 1.2) 0s, 
+              transform 0.7s cubic-bezier(0.175, 0.885, 0.32, 1.2) 0s;
+  will-change: transform, opacity;
+}
+
+/* Active visible state when in viewport */
+.reveal-item.in-view {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+/* Subtle delay utility helpers for list elements */
+.delay-100 { transition-delay: 100ms !important; }
+.delay-200 { transition-delay: 200ms !important; }
+.delay-300 { transition-delay: 300ms !important; }
+.delay-400 { transition-delay: 400ms !important; }
+.delay-500 { transition-delay: 500ms !important; }
